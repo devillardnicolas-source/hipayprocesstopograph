@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HiPay × Forest — Votre logigramme, exécuté</title>
+<style>
+  :root{--cream:#F7F4EC;--ink:#1C2B1E;--green:#24422A;--lime:#D9E75C;--muted:#5C6B5E;--line:#D5D8CA;--card:#FFF;
+        --auto:#24422A;--ia:#7A6A2F;--hum:#8C3B2E;--edge:#4A5A8C}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--cream);color:var(--ink);font-family:"Matter","Inter",-apple-system,"Segoe UI",sans-serif;padding:44px 36px;max-width:980px;margin:0 auto}
+  .tag{display:inline-block;background:var(--lime);font-size:11px;font-weight:700;letter-spacing:2px;padding:5px 12px;margin-bottom:14px}
+  h1{font-size:30px;line-height:1.15;margin-bottom:8px}
+  .sub{color:var(--muted);font-size:14.5px;margin-bottom:18px;max-width:860px}
+  .legend{display:flex;flex-wrap:wrap;gap:10px;align-items:center;font-size:12px;margin-bottom:26px}
+  .b{display:inline-block;padding:3px 11px;border-radius:12px;font-size:11px;font-weight:700;color:#fff;letter-spacing:.5px}
+  .b-auto{background:var(--auto)} .b-ia{background:var(--ia)} .b-hum{background:var(--hum)} .b-edge{background:var(--edge)}
+  .stage{position:relative;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 20px;margin:0 0 0 26px}
+  .stage h2{font-size:15px;margin-bottom:3px}
+  .stage h2 .b{font-size:10px;padding:2px 9px;vertical-align:2px;margin-left:8px}
+  .stage p{font-size:12.5px;color:var(--muted);line-height:1.55}
+  .stage .delta{margin-top:8px;font-size:12px;color:var(--green);font-weight:600}
+  .edgebox{margin-top:8px;background:#F0F2F8;border:1px dashed var(--edge);border-radius:8px;padding:9px 12px;font-size:12px;color:var(--ink)}
+  .edgebox b{color:var(--edge)}
+  .split{margin-top:8px;padding-top:8px;border-top:1px solid var(--line);font-size:11.5px;color:var(--muted)}
+  .split b{color:var(--green)}
+  .kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:0 0 26px}
+  .kpi{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:13px 14px}
+  .kpi b{display:block;font-size:12.5px;color:var(--green);margin-bottom:4px}
+  .kpi p{font-size:11.5px;color:var(--muted);line-height:1.45}
+  @media (max-width:900px){.kpis{grid-template-columns:1fr 1fr}}
+  .rail{position:relative;padding-left:0}
+  .step{position:relative;padding:0 0 14px 0}
+  .step:before{content:"";position:absolute;left:-18px;top:24px;width:10px;height:10px;border-radius:50%;background:var(--green)}
+  .step:after{content:"";position:absolute;left:-14px;top:36px;bottom:-10px;width:2px;background:var(--line)}
+  .step:last-child:after{display:none}
+  .wrap{padding-left:26px;position:relative}
+  .phase{font-size:11px;font-weight:700;letter-spacing:2px;color:var(--muted);margin:20px 0 10px 26px}
+  .summary{margin-top:24px;background:var(--green);color:#fff;border-radius:12px;padding:18px 22px}
+  .summary h3{color:var(--lime);font-size:14px;margin-bottom:10px}
+  .summary ul{list-style:none;font-size:13px;line-height:1.7}
+  .summary li:before{content:"✓  ";color:var(--lime);font-weight:700}
+  .foot{margin-top:24px;padding-top:12px;border-top:1px solid var(--line);font-size:11px;color:var(--muted);display:flex;justify-content:space-between}
+  @media print{body{padding:16px}}
+</style>
+</head>
+<body>
+  <div class="tag">■ HIPAY × FOREST · ONBOARDING</div>
+  <h1>Votre logigramme, exécuté</h1>
+  <p class="sub">Le même process que votre schéma — mêmes blocs, mêmes fournisseurs — exécuté comme un workflow Forest : les étapes déterministes tournent seules, l'IA pré-instruit, vos analystes tranchent, les cas hors autoroute sont routés au lieu d'attendre. Chaque flèche est loggée. <b>Et votre back-office actuel reste en place au départ</b> : Forest orchestre et lui pousse les résultats ; vos écrans, votre Jira et vos canaux marchands continuent de fonctionner. La bascule d'un écran vers Forest se décide écran par écran, quand vos équipes le choisissent.</p>
+
+  <div class="legend">
+    <span class="b b-auto">AUTO</span><span>step déterministe, tourne seul</span>
+    <span class="b b-ia">IA</span><span>pré-analyse LLM, rationale loggé</span>
+    <span class="b b-hum">HUMAIN</span><span>checkpoint, 4-yeux</span>
+    <span class="b b-edge">EDGE</span><span>cas hors autoroute, routé avec contexte</span>
+  </div>
+
+  <div class="kpis">
+    <div class="kpi"><b>Lead time de bout en bout</b><p>De la signature HubSpot à l'activation du compte. Baseline mesurée semaine 1, puis suivi continu, dossier par dossier.</p></div>
+    <div class="kpi"><b>% de complétude des docs</b><p>À chaque étape : combien de dossiers passent complets du premier coup, où ça accroche, quel document manque le plus.</p></div>
+    <div class="kpi"><b>Temps par étape</b><p>Décomposé : temps machine, temps d'attente fournisseur (VIES…), temps d'attente marchand, temps analyste. On voit où vit le délai.</p></div>
+    <div class="kpi"><b>Taux de reprise</b><p>Dossiers refusés / renvoyés en correction, par motif. C'est le KPI qui pilote l'amélioration du formulaire et des contrôles amont.</p></div>
+  </div>
+
+  <div class="rail">
+    <div class="phase">1 · DÉCLENCHEMENT & COLLECTE</div>
+
+    <div class="step"><div class="wrap"><div class="stage">
+      <h2>Deal signé dans HubSpot <span class="b b-auto">AUTO</span></h2>
+      <p>Webhook à la signature : le dossier marchand se crée seul, pré-rempli depuis le deal. <b>Le ticket Jira reste</b> — créé et mis à jour automatiquement à chaque étape pour votre suivi global : il cesse d'être le process, il devient le reporting.</p>
+      <div class="split"><b>Dans Forest :</b> trigger, création du dossier, chronomètre lead time démarré · <b>Appelé à côté :</b> webhook HubSpot, API Jira (sync statut)</div>
+    </div></div></div>
+
+    <div class="step"><div class="wrap"><div class="stage">
+      <h2>Collecte marchand <span class="b b-auto">AUTO</span></h2>
+      <p>Formulaire KYC/KYB, lien one-time, pièces demandées au bon moment. Relances automatiques sur non-réponse, horloge SLA visible sur le dossier. La complétude des documents est mesurée à cette étape et à chacune des suivantes.</p>
+      <div class="edgebox"><b>Edge :</b> marchand silencieux à J+X → relance auto · à J+Y → escalade vers votre équipe avec l'historique des relances déjà attaché.</div>
+      <div class="split"><b>Dans Forest :</b> formulaire, relances, SLA, % complétude par étape · <b>Appelé à côté :</b> vos canaux marchands — <b>Zendesk ou HubSpot</b> pour que le marchand garde son fil de discussion habituel, email/SMS en complément</div>
+    </div></div></div>
+
+    <div class="phase">2 · CONTRÔLES SYNCHRONES</div>
+
+    <div class="step"><div class="wrap"><div class="stage">
+      <h2>Pappers · OCR pièces ID · VoP <span class="b b-auto">AUTO</span></h2>
+      <p>Autocomplétion des UBOs (Pappers), contrôle d'expiration des pièces (votre OCR), vérification du titulaire (VoP) — chaque appel est un step du workflow, résultat attaché au dossier, loggé, chronométré.</p>
+      <div class="split"><b>Dans Forest :</b> orchestration, règles bloquant/non-bloquant, stockage des résultats · <b>Appelé à côté :</b> API Pappers, votre OCR HiPay (il reste le vôtre), VoP</div>
+    </div></div></div>
+
+    <div class="step"><div class="wrap"><div class="stage">
+      <h2>TVA via VIES <span class="b b-auto">AUTO</span></h2>
+      <p>Votre schéma l'annote : « disponibilité aléatoire, retour non garanti ».</p>
+      <div class="edgebox"><b>Edge — le dossier n'attend plus :</b> VIES muet → retry planifié automatiquement → au 3e échec, contrôle basculé en différé et le dossier continue ; l'étape se rejoue seule et notifie si l'écart est bloquant.</div>
+      <div class="delta">Ce qui change : la fragilité fournisseur devient une règle de fallback, pas un dossier bloqué.</div>
+      <div class="split"><b>Dans Forest :</b> retry planifié, fallback, reprise automatique du step · <b>Appelé à côté :</b> API VIES (CE)</div>
+    </div></div></div>
+
+    <div class="phase">3 · CONTRÔLES ASYNCHRONES & DOCUMENTS</div>
+
+    <div class="step"><div class="wrap"><div class="stage">
+      <h2>Banques high-risk · FNC-RF <span class="b b-auto">AUTO</span></h2>
+      <p>Vos listes et contrôles asynchrones tournent en tâche de fond ; les résultats convergent vers la page d'analyse au lieu d'arriver en ordre dispersé.</p>
+      <div class="split"><b>Dans Forest :</b> jobs asynchrones, consolidation des résultats sur le dossier · <b>Appelé à côté :</b> votre liste high-risk, FNC-RF</div>
+    </div></div></div>
+
+    <div class="step"><div class="wrap"><div class="stage">
+      <h2>Docs KYB insuffisants → récupération Topograph <span class="b b-auto">AUTO</span></h2>
+      <p>Statuts, RBE, bilan, Kbis, rapport financier — récupérés automatiquement dans les registres officiels (100+ pays), normalisés, attachés au dossier. La requête on-demand reste disponible pour vos analystes.</p>
+      <div class="delta">Ce qui change : le contrôle Kbis que votre schéma marque « à abandonner » est remplacé sans réécrire une ligne de votre BO — c'est un step qu'on échange.</div>
+      <div class="split"><b>Dans Forest :</b> step de récupération, normalisation, attachement au dossier, requête on-demand pour l'analyste · <b>Appelé à côté :</b> API Topograph (100+ registres)</div>
+    </div></div></div>
+
+    <div class="phase">4 · PRÉANALYSE</div>
+
+    <div class="step"><div class="wrap"><div class="stage">
+      <h2>Contrôle de cohérence + pré-renseignement <span class="b b-ia">IA</span></h2>
+      <p>Formulaire ↔ documents ↔ registres : SIREN, raison sociale, IBAN, dirigeants croisés automatiquement. Incohérences flaguées, statut et motif pré-cochés par dossier, recommandation rédigée — avec le raisonnement écrit et loggé, relisible par votre compliance.</p>
+      <div class="edgebox"><b>Votre contrôle humain niveau 2 (IBAN, pièces ID) ne disparaît pas — il se déplace.</b> La machine vérifie et documente ; votre équipe KYC contrôle une fois, au moment de la décision, avec tout le contexte. Et si vous voulez conserver deux points de contrôle humains, c'est un réglage de permissions, pas une réécriture du process.</div>
+      <div class="delta">Ce qui change : votre « pré-renseignement » passe de bonne idée à systématique — 100% des dossiers arrivent instruits, l'analyste ouvre pour trancher.</div>
+      <div class="split"><b>Dans Forest :</b> contrôle de cohérence déterministe + step IA (pré-cochage, recommandation, rationale loggé) · <b>Appelé à côté :</b> le LLM de votre choix — le vôtre, in-VPC possible</div>
+    </div></div></div>
+
+    <div class="phase">5 · REVUE & DÉCISION</div>
+
+    <div class="step"><div class="wrap"><div class="stage">
+      <h2>Page analyse & validation analyste <span class="b b-hum">HUMAIN</span></h2>
+      <p>Tout converge sur un écran : cohérence, alertes IBAN, ID, TVA, FNC-RF, high-risk. L'analyste valide ou refuse ; les cas sensibles exigent un second regard (4-yeux) — c'est une permission, pas une consigne. Le temps analyste par dossier est mesuré ici.</p>
+      <div class="delta">Important : votre page analyse actuelle peut rester au départ. Forest lui pousse les résultats consolidés (cohérence, alertes, pré-renseignement) et vos analystes travaillent dans leur écran habituel. La bascule vers la page Forest, avec inbox et 4-yeux natifs, se fait quand l'équipe est prête — pas avant.</div>
+      <div class="edgebox"><b>Edge :</b> les dossiers hors autoroute (structures complexes, signaux contradictoires) partent dans l'inbox exceptions, contexte complet attaché, prochain dossier auto-assigné.</div>
+      <div class="split"><b>Dans Forest :</b> consolidation, pré-renseignement, inbox, 4-yeux, mesure du temps analyste · <b>Au départ si vous préférez :</b> votre page analyse BO existante, alimentée par Forest</div>
+    </div></div></div>
+
+    <div class="step"><div class="wrap"><div class="stage">
+      <h2>Refus document → boucle marchand <span class="b b-auto">AUTO</span></h2>
+      <p>Motif coché → message automatique au marchand avec le document concerné et le motif, <b>dans son canal habituel : ticket Zendesk, thread HubSpot ou email</b> → nouveau dépôt → le dossier reprend exactement où il s'était arrêté. L'horloge SLA tourne pendant toute la boucle, et chaque reprise alimente le taux de reprise par motif.</p>
+      <div class="split"><b>Dans Forest :</b> boucle, templates de motifs, reprise du dossier au même step · <b>Appelé à côté :</b> Zendesk / HubSpot (connecteurs natifs) ou votre emailing</div>
+    </div></div></div>
+
+    <div class="step"><div class="wrap"><div class="stage">
+      <h2>Contrôles analyste finaux <span class="b b-hum">HUMAIN</span> <span class="b b-ia">IA</span></h2>
+      <p>URLs marchand, risque crédit, LCB-FT (votre matrice) : l'IA prépare les éléments, l'analyste conclut — réserve, anti-fraude, recommandations. La conclusion est un champ du dossier, pas un mail perdu.</p>
+      <div class="split"><b>Dans Forest :</b> checklist, conclusion structurée, approbation · <b>Appelé à côté :</b> un <b>agent Dust sur l'analyse des URLs marchand</b> (site, activité réelle, cohérence avec le déclaré), votre matrice LCB-FT, votre score crédit — chacun rend son résultat dans le dossier, sous le même log</div>
+    </div></div></div>
+
+    <div class="step"><div class="wrap"><div class="stage">
+      <h2>KYC validé — compte activé <span class="b b-auto">AUTO</span></h2>
+      <p>Le paramétrage du compte s'exécute, l'activation est notifiée, le ticket Jira passe en "done" tout seul — et l'audit trail complet, du webhook HubSpot à l'activation, chaque contrôle, chaque décision, chaque motif, s'exporte en une requête. Le lead time du dossier s'arrête ici et alimente le dashboard.</p>
+      <div class="split"><b>Dans Forest :</b> action d'activation, clôture du chrono, audit trail, dashboard KPI · <b>Appelé à côté :</b> votre API de provisioning, Jira (statut final)</div>
+    </div></div></div>
+  </div>
+
+  <div class="summary">
+    <h3>Ce qui change, en six lignes</h3>
+    <ul>
+      <li>Votre BO actuel reste en place au départ : Forest orchestre et pousse les résultats dans vos écrans — la bascule se décide écran par écran, à votre rythme</li>
+      <li>Le déclenchement et les relances tournent seuls — le délai ne vit plus dans les ressaisies (Jira reste votre vue de suivi, les marchands gardent leur canal Zendesk/HubSpot)</li>
+      <li>VIES indisponible ne bloque plus un dossier : retry et fallback sont des règles, pas des exceptions</li>
+      <li>Kbis → Topograph : un fournisseur s'échange comme un step, sans chantier dans votre BO — et demain un agent (Dust sur les URLs) s'ajoute pareil</li>
+      <li>La préanalyse instruit 100% des dossiers, avec un raisonnement écrit que votre compliance peut relire</li>
+      <li>Le délai devient mesurable : lead time, complétude par étape, temps machine vs fournisseur vs marchand vs analyste, taux de reprise par motif</li>
+      <li>Chaque bloc de votre logigramme devient éditable par vos équipes produit — versionné, audité, sans ticket dev</li>
+    </ul>
+  </div>
+
+  <div class="foot"><span>Forest · forest.app — préparé pour HiPay, juillet 2026</span><span>Onboarding · KYC/KYB · Topograph</span></div>
+</body>
+</html>
